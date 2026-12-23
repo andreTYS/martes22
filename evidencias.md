@@ -1,4 +1,4 @@
-S21# Evidencias de pruebas
+# Evidencias de pruebas
 
 **Estudiante:** Yucra Andre
 
