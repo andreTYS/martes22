@@ -26,7 +26,7 @@ En XAMPP (Windows) usa Git Bash y revisa que sea MySQL 8 o MariaDB; solo se prob
 ## Pruebas
 
 `MYSQL="mysql -uroot -pCLAVE" php pruebas/ejecutar.php` corre P01–P08, la variación y tres controles extra sobre
-`mantenimiento_pruebas`, y genera `evidencias.md`. Requiere la extensión `curl` y bash. P08 usa varios procesos
+`mantenimiento_pruebas`, y guarda el resultado en `pruebas/resultados.md`, sin tocar `evidencias.md`. Requiere la extensión `curl` y bash. P08 usa varios procesos
 del servidor de PHP, que no están disponibles en Windows: ejecútalo en Linux, macOS o WSL.
 
 Capturas de pantalla: `node pruebas/capturas.js` (requiere Node y Playwright; recarga la base `mantenimiento`).

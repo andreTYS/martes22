@@ -1,6 +1,6 @@
 <?php
 /**
- * Pruebas P01-P08 por HTTP contra MySQL. Genera evidencias.md.
+ * Pruebas P01-P08 por HTTP contra MySQL. Genera pruebas/resultados.md (no toca evidencias.md).
  *
  * Requisitos: haber ejecutado sql/00_usuarios.sql y composer install.
  * Uso:  MYSQL="mysql -uroot -pTU_CLAVE" php pruebas/ejecutar.php
@@ -314,7 +314,6 @@ foreach ($casos as $id => $c) {
         $md .= "\n```sql\n" . implode(";\n", array_unique($c['consultas'])) . ";\n```\n";
     }
 }
-$anexo = "$raiz/pruebas/anexo_evidencias.md";
-file_put_contents("$raiz/evidencias.md", $md . (is_file($anexo) ? "\n" . file_get_contents($anexo) : ''));
+file_put_contents("$raiz/pruebas/resultados.md", $md);
 echo $fallos ? "\n$fallos comprobaciones fallaron.\n" : "\nTodas las comprobaciones pasaron.\n";
 exit($fallos ? 1 : 0);
