@@ -1,0 +1,20 @@
+{
+    "name": "taller/mantenimiento-envasado",
+    "description": "Caso 12: mantenimiento de una línea de envasado",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-mysqli": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "require-dev": {
+        "ext-curl": "*"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "src/" }
+    }
+}
