@@ -141,12 +141,28 @@ Se conservan las versiones 1 y 2.
 
 ![RF04_c_versiones](pruebas/capturas/RF04_c_versiones.png)
 
+## Comprensión del problema
+
+En una línea de envasado, la selladora necesita mantenimiento en un turno que ya tiene órdenes de producción. El sistema decide si se puede detener la máquina sin afectar la producción y, si es una avería, qué órdenes hay que reprogramar y cuántos minutos pierde cada una.
+
+El **técnico** prepara la solicitud, el **planificador** la programa o la devuelve (no decide sobre las propias) y **auditoría** consulta el resumen. Cada cuenta trabaja solo con su sede.
+
+## Cómo funciona
+
+1. El técnico envía la solicitud: queda en revisión, versión 1.
+2. El planificador la devuelve con un motivo o la programa.
+3. Al programar se comprueba que dure de 15 a 180 minutos en un solo día y que no cruce otra parada de la máquina.
+4. Si no cruza producción, se reserva la máquina. Si cruza y es preventiva, se rechaza. Si cruza y es correctiva con motivo, se reserva y las órdenes quedan por reprogramar.
+5. El expediente queda programado, versión 2, con su historial.
+
+**Ejemplo:** orden A de 08:00 a 09:30, orden B de 09:30 a 11:00 y parada de 09:10 a 10:00. A pierde 20 minutos y B pierde 30 (menor hora de fin − mayor hora de inicio).
+
+**Estructura:** vista → controlador → servicio → repositorio PDO → MySQL. Cada operación es una transacción, la máquina se bloquea ante peticiones simultáneas y cada formulario lleva una clave para reconocer reenvíos.
+
 ## Uso de IA
 
-El código, el SQL, las pruebas y la documentación se generaron con ayuda de un asistente de IA (Claude).
+**En qué la usé:**
 
-- **Sugerencia:** bloquear la fila del equipo antes que la de la parada, para serializar también expedientes
-  distintos de la misma máquina.
-- **Verificación:** P08 retiene ese bloqueo desde otra conexión, comprueba que ambas peticiones esperan y que,
-  al liberarlo, una responde 303 y la otra 409.
-- **Qué ajusté:** _(completar por el estudiante después de revisar y reproducir las pruebas)_
+**Cómo la usé:**
+
+**Sugerencia recibida, cómo la verifiqué y qué ajusté:**

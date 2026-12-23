@@ -69,6 +69,5 @@ cuenta y huella: se devuelve el comprobante original. Misma clave con otra huell
 
 - La versión sube al reenviar una solicitud devuelta y al programar. Devolver no la sube.
 - Una orden ya marcada `por_reprogramar` sigue contando como producción hasta que alguien la mueva.
-- El resumen y el CSV son de Auditoría, como en el diagrama de casos de uso.
 - Los «documentos» son referencias de texto; no se suben archivos.
 - Reprogramar las órdenes (ponerles nueva hora) queda fuera del alcance.
