@@ -2,7 +2,7 @@
 
 **Estudiante:** Yucra Andre
 
-Generado por `pruebas/ejecutar.php` el 2026-12-23 01:21 UTC · commit del código probado: `be0fdf3` · MySQL 8.0.46-0ubuntu0.24.04.6 · PHP 8.3.6.
+Generado por `pruebas/ejecutar.php` el 2026-12-23 01:23 UTC · commit del código probado: `c86b1c6` · MySQL 8.0.46-0ubuntu0.24.04.6 · PHP 8.3.6.
 
 Reloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Taller2026`.
 
@@ -11,7 +11,7 @@ Reloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Talle
 - **Cuenta:** plan_centro
 - **Datos:** Expediente 10, correctiva 09:10-10:00
 - **Pasos:** Iniciar sesión, abrir /parada?id=10 y pulsar "Programar parada".
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -37,7 +37,7 @@ SELECT estado FROM ordenes_trabajo WHERE equipo_id=2;
 - **Cuenta:** plan_centro
 - **Datos:** Preventiva 11:00-12:00 (toca B y la parada previa)
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -57,7 +57,7 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 - **Cuenta:** plan_centro
 - **Datos:** Preventiva 09:10-10:00
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -77,7 +77,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Correctiva 11:30-12:01
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -97,7 +97,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_sur y aud_sur
 - **Datos:** Expediente 10 de Centro
 - **Pasos:** Abrir el detalle, hacer POST directo con su propio token CSRF y pedir el CSV.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -119,7 +119,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Disparador que falla al insertar la primera afectación (después del movimiento de control)
 - **Pasos:** Crear el disparador, programar, revisar la base, borrar el disparador y reenviar la misma clave.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -141,7 +141,7 @@ SELECT CONCAT(codigo, '=', estado) FROM ordenes_trabajo WHERE equipo_id=1 ORDER 
 - **Cuenta:** plan_centro
 - **Datos:** Continuación de P01
 - **Pasos:** Repetir el mismo POST; luego repetirlo cambiando la observación con la misma clave.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -159,7 +159,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro y plan_centro2
 - **Datos:** Claves distintas, peticiones simultáneas
 - **Pasos:** Una conexión aparte bloquea la fila del equipo, se lanzan ambos POST, se comprueba que esperan y se libera.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -180,7 +180,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Predicción: A conserva "programada" (min(09:30,09:45) - max(08:00,09:30) = 0 min); B pierde 15
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -200,7 +200,7 @@ SELECT codigo, GREATEST(0, TIMESTAMPDIFF(MINUTE, GREATEST(inicio,'2026-12-22 09:
 - **Cuenta:** plan_centro
 - **Datos:** Expediente 10 reasignado a plan_centro como autor
 - **Pasos:** Intentar programarlo.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -216,7 +216,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro y tec_centro
 - **Datos:** Expediente 10 versión 1
 - **Pasos:** Devolver sin motivo, devolver con motivo, reenviar dos veces con la misma clave y confirmar desde la pestaña antigua.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -239,7 +239,7 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 - **Cuenta:** tec_centro
 - **Datos:** Duraciones límite, CSRF y método
 - **Pasos:** Enviar solicitudes nuevas variando las horas.
-- **Commit:** `be0fdf3`
+- **Commit:** `c86b1c6`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -414,7 +414,7 @@ El **técnico** prepara la solicitud, el **planificador** la programa o la devue
 
 ## Uso de IA
 
-**En qué se usó:** se usó IA (Claude) para la generación del código (PHP y SQL), las pruebas y la documentación.
+**En qué se usó:** se usó IA (Claude) para la generación del código (PHP y SQL) y las pruebas.
 
 **Cómo se usó:** a partir del enunciado del Caso 12 se pidió la solución, las capturas de las pruebas con base de datos y la explicación del funcionamiento.
 
