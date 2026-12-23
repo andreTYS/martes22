@@ -1,5 +1,7 @@
 # Caso 12: Mantenimiento de una línea de envasado
 
+**Estudiante:** Yucra Andre · Actividad 06 · Taller de Programación Web
+
 PHP 8.1+ y MySQL 8, sin framework.
 
 ## Instalación
@@ -26,6 +28,8 @@ En XAMPP (Windows) usa Git Bash y revisa que sea MySQL 8 o MariaDB; solo se prob
 `MYSQL="mysql -uroot -pCLAVE" php pruebas/ejecutar.php` corre P01–P08, la variación y tres controles extra sobre
 `mantenimiento_pruebas`, y genera `evidencias.md`. Requiere la extensión `curl` y bash. P08 usa varios procesos
 del servidor de PHP, que no están disponibles en Windows: ejecútalo en Linux, macOS o WSL.
+
+Capturas de pantalla: `node pruebas/capturas.js` (requiere Node y Playwright; recarga la base `mantenimiento`).
 
 Verificación de solo lectura: `php pruebas/verificar.php 10`
 

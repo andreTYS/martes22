@@ -299,7 +299,7 @@ esperar('GET sobre una ruta de modificación', 405, http($tec, '/parada/enviar')
 
 /* ---------- Informe ---------- */
 $commit = getenv('COMMIT') ?: trim((string) shell_exec('git -C ' . escapeshellarg($raiz) . ' rev-parse --short HEAD 2>/dev/null'));
-$md = "# Evidencias de pruebas\n\nGenerado por `pruebas/ejecutar.php` el " . date('Y-m-d H:i') . " UTC · commit del código probado: `$commit` · MySQL " . sql('SELECT VERSION()') . " · PHP " . PHP_VERSION . ".\n\nReloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Taller2026`.\n";
+$md = "# Evidencias de pruebas\n\n**Estudiante:** Yucra Andre\n\nGenerado por `pruebas/ejecutar.php` el " . date('Y-m-d H:i') . " UTC · commit del código probado: `$commit` · MySQL " . sql('SELECT VERSION()') . " · PHP " . PHP_VERSION . ".\n\nReloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Taller2026`.\n";
 $fallos = 0;
 ksort($casos);
 foreach ($casos as $id => $c) {
