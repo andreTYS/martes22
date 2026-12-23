@@ -1,6 +1,8 @@
 # Evidencias de pruebas
 
-Generado por `pruebas/ejecutar.php` el 2026-12-23 00:46 UTC · commit del código probado: `8c9d81b` · MySQL 8.0.46-0ubuntu0.24.04.6 · PHP 8.3.6.
+**Estudiante:** Yucra Andre
+
+Generado por `pruebas/ejecutar.php` el 2026-12-23 01:05 UTC · commit del código probado: `54cda89` · MySQL 8.0.46-0ubuntu0.24.04.6 · PHP 8.3.6.
 
 Reloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Taller2026`.
 
@@ -9,7 +11,7 @@ Reloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Talle
 - **Cuenta:** plan_centro
 - **Datos:** Expediente 10, correctiva 09:10-10:00
 - **Pasos:** Iniciar sesión, abrir /parada?id=10 y pulsar "Programar parada".
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -35,7 +37,7 @@ SELECT estado FROM ordenes_trabajo WHERE equipo_id=2;
 - **Cuenta:** plan_centro
 - **Datos:** Preventiva 11:00-12:00 (toca B y la parada previa)
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -55,7 +57,7 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 - **Cuenta:** plan_centro
 - **Datos:** Preventiva 09:10-10:00
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -75,7 +77,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Correctiva 11:30-12:01
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -95,7 +97,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_sur y aud_sur
 - **Datos:** Expediente 10 de Centro
 - **Pasos:** Abrir el detalle, hacer POST directo con su propio token CSRF y pedir el CSV.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -117,7 +119,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Disparador que falla al insertar la primera afectación (después del movimiento de control)
 - **Pasos:** Crear el disparador, programar, revisar la base, borrar el disparador y reenviar la misma clave.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -139,7 +141,7 @@ SELECT CONCAT(codigo, '=', estado) FROM ordenes_trabajo WHERE equipo_id=1 ORDER 
 - **Cuenta:** plan_centro
 - **Datos:** Continuación de P01
 - **Pasos:** Repetir el mismo POST; luego repetirlo cambiando la observación con la misma clave.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -157,7 +159,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro y plan_centro2
 - **Datos:** Claves distintas, peticiones simultáneas
 - **Pasos:** Una conexión aparte bloquea la fila del equipo, se lanzan ambos POST, se comprueba que esperan y se libera.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -178,7 +180,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Predicción: A conserva "programada" (min(09:30,09:45) - max(08:00,09:30) = 0 min); B pierde 15
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -198,7 +200,7 @@ SELECT codigo, GREATEST(0, TIMESTAMPDIFF(MINUTE, GREATEST(inicio,'2026-12-22 09:
 - **Cuenta:** plan_centro
 - **Datos:** Expediente 10 reasignado a plan_centro como autor
 - **Pasos:** Intentar programarlo.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -214,7 +216,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro y tec_centro
 - **Datos:** Expediente 10 versión 1
 - **Pasos:** Devolver sin motivo, devolver con motivo, reenviar dos veces con la misma clave y confirmar desde la pestaña antigua.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -237,7 +239,7 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 - **Cuenta:** tec_centro
 - **Datos:** Duraciones límite, CSRF y método
 - **Pasos:** Enviar solicitudes nuevas variando las horas.
-- **Commit:** `8c9d81b`
+- **Commit:** `54cda89`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -249,22 +251,148 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 | POST sin token CSRF | 403 | 403 | ✅ |
 | GET sobre una ruta de modificación | 405 | 405 | ✅ |
 
-## Reproducción desde el navegador (P01)
+## Capturas desde el navegador
 
-Con la base restaurada (`sql/restaurar.sh correctiva_0910`):
+Generadas con `node pruebas/capturas.js` (Chromium, servidor de PHP y MySQL reales; reloj fijado en 2026-12-22 07:30). Las imágenes de fondo oscuro muestran la salida del cliente `mysql`.
 
-1. `plan_centro` abre el expediente 10 (versión 1, en revisión).
-2. Pulsa «Programar parada» y recibe el comprobante.
-3. `aud_centro` consulta el resumen del 22/12/2026: 2 órdenes, 50 minutos.
-4. `plan_sur` abre `/parada?id=10`: 403.
+### Entorno y base de datos
 
-![Expediente](pruebas/capturas/1_expediente_en_revision.png)
-![Comprobante](pruebas/capturas/2_comprobante_P01.png)
-![Resumen](pruebas/capturas/3_resumen_auditoria.png)
-![Acceso ajeno](pruebas/capturas/4_acceso_sur_403.png)
+PHP, Composer, MySQL, tablas y procedimiento.
 
-El recurso se bloquea en `RepositorioPDO::bloquearEquipo()` (`SELECT ... FOR UPDATE`). P08 lo comprueba: con esa
-fila bloqueada por otra conexión, las dos peticiones quedan en espera.
+![00_entorno](pruebas/capturas/00_entorno.png)
+
+
+### Inicio de sesión
+
+
+
+![01_login](pruebas/capturas/01_login.png)
+
+
+### Lista de expedientes de Centro
+
+
+
+![02_lista](pruebas/capturas/02_lista.png)
+
+
+### P01: correctiva que cruza producción
+
+`plan_centro` programa el expediente 10. A pierde 20 min y B 30; el resumen y el CSV muestran 50.
+
+![P01_a_expediente](pruebas/capturas/P01_a_expediente.png)
+
+![P01_b_comprobante](pruebas/capturas/P01_b_comprobante.png)
+
+![P01_c_mysql](pruebas/capturas/P01_c_mysql.png)
+
+![P01_d_resumen](pruebas/capturas/P01_d_resumen.png)
+
+![P01_e_csv](pruebas/capturas/P01_e_csv.png)
+
+
+### P02: preventiva en agenda libre
+
+Se reserva de 11:00 a 12:00 sin afectar órdenes.
+
+![P02_a_pantalla](pruebas/capturas/P02_a_pantalla.png)
+
+![P02_b_mysql](pruebas/capturas/P02_b_mysql.png)
+
+
+### P03: preventiva que cruza producción
+
+409 y ningún cambio.
+
+![P03_a_pantalla](pruebas/capturas/P03_a_pantalla.png)
+
+![P03_b_mysql](pruebas/capturas/P03_b_mysql.png)
+
+
+### P04: cruce con otra parada
+
+11:30–12:01 cruza la parada de las 12:00: 409.
+
+![P04_a_pantalla](pruebas/capturas/P04_a_pantalla.png)
+
+![P04_b_mysql](pruebas/capturas/P04_b_mysql.png)
+
+
+### P05: acceso desde Sur
+
+Detalle y POST directo dan 403; el resumen de Sur sale vacío y pedir sede=1 da 403.
+
+![P05_a_detalle_403](pruebas/capturas/P05_a_detalle_403.png)
+
+![P05_b_post_403](pruebas/capturas/P05_b_post_403.png)
+
+![P05_c_resumen_sur](pruebas/capturas/P05_c_resumen_sur.png)
+
+![P05_d_csv_ajeno_403](pruebas/capturas/P05_d_csv_ajeno_403.png)
+
+
+### P06: falla parcial
+
+Un disparador provoca el fallo: 500 y rollback. Sin el disparador, la misma clave funciona.
+
+![P06_a_error_500](pruebas/capturas/P06_a_error_500.png)
+
+![P06_b_mysql_sin_cambios](pruebas/capturas/P06_b_mysql_sin_cambios.png)
+
+![P06_c_reenvio_ok](pruebas/capturas/P06_c_reenvio_ok.png)
+
+![P06_d_mysql_guardado](pruebas/capturas/P06_d_mysql_guardado.png)
+
+
+### P07: reintento
+
+Misma clave y datos: comprobante original. Datos cambiados: 409.
+
+![P07_a_reintento](pruebas/capturas/P07_a_reintento.png)
+
+![P07_b_clave_cambiada_409](pruebas/capturas/P07_b_clave_cambiada_409.png)
+
+![P07_c_mysql](pruebas/capturas/P07_c_mysql.png)
+
+
+### P08: concurrencia
+
+Las dos sesiones esperan el bloqueo de la fila del equipo (`RepositorioPDO::bloquearEquipo()`); al liberarlo una confirma y la otra recibe 409.
+
+![P08_a_bloqueo](pruebas/capturas/P08_a_bloqueo.png)
+
+![P08_b_sesion_1](pruebas/capturas/P08_b_sesion_1.png)
+
+![P08_c_sesion_2](pruebas/capturas/P08_c_sesion_2.png)
+
+![P08_d_mysql](pruebas/capturas/P08_d_mysql.png)
+
+
+### Variación individual 09:30–09:45
+
+A conserva `programada` (0 min de cruce) y B pierde 15 min.
+
+![VAR_a_pantalla](pruebas/capturas/VAR_a_pantalla.png)
+
+![VAR_b_mysql](pruebas/capturas/VAR_b_mysql.png)
+
+
+### RF02: nueva solicitud
+
+
+
+![RF02_nueva_solicitud](pruebas/capturas/RF02_nueva_solicitud.png)
+
+
+### RF04: devolver, corregir y reenviar
+
+Se conservan las versiones 1 y 2.
+
+![RF04_a_devuelta](pruebas/capturas/RF04_a_devuelta.png)
+
+![RF04_b_correccion](pruebas/capturas/RF04_b_correccion.png)
+
+![RF04_c_versiones](pruebas/capturas/RF04_c_versiones.png)
 
 ## Uso de IA
 
