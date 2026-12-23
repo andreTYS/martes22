@@ -161,7 +161,7 @@ El **técnico** prepara la solicitud, el **planificador** la programa o la devue
 
 ## Uso de IA
 
-**En qué se usó:** se usó IA (Claude) para la generación del código (PHP y SQL), las pruebas y la documentación.
+**En qué se usó:** se usó IA (Claude) para la generación del código (PHP y SQL) y las pruebas.
 
 **Cómo se usó:** a partir del enunciado del Caso 12 se pidió la solución, las capturas de las pruebas con base de datos y la explicación del funcionamiento.
 
