@@ -2,7 +2,7 @@
 
 **Estudiante:** Yucra Andre
 
-Generado por `pruebas/ejecutar.php` el 2026-12-23 01:05 UTC · commit del código probado: `54cda89` · MySQL 8.0.46-0ubuntu0.24.04.6 · PHP 8.3.6.
+Generado por `pruebas/ejecutar.php` el 2026-12-23 01:10 UTC · commit del código probado: `1444acf` · MySQL 8.0.46-0ubuntu0.24.04.6 · PHP 8.3.6.
 
 Reloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Taller2026`.
 
@@ -11,7 +11,7 @@ Reloj fijado en `2026-12-22 07:30`. Contraseña de las cuentas de prueba: `Talle
 - **Cuenta:** plan_centro
 - **Datos:** Expediente 10, correctiva 09:10-10:00
 - **Pasos:** Iniciar sesión, abrir /parada?id=10 y pulsar "Programar parada".
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -37,7 +37,7 @@ SELECT estado FROM ordenes_trabajo WHERE equipo_id=2;
 - **Cuenta:** plan_centro
 - **Datos:** Preventiva 11:00-12:00 (toca B y la parada previa)
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -57,7 +57,7 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 - **Cuenta:** plan_centro
 - **Datos:** Preventiva 09:10-10:00
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -77,7 +77,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Correctiva 11:30-12:01
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -97,7 +97,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_sur y aud_sur
 - **Datos:** Expediente 10 de Centro
 - **Pasos:** Abrir el detalle, hacer POST directo con su propio token CSRF y pedir el CSV.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -119,7 +119,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Disparador que falla al insertar la primera afectación (después del movimiento de control)
 - **Pasos:** Crear el disparador, programar, revisar la base, borrar el disparador y reenviar la misma clave.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -141,7 +141,7 @@ SELECT CONCAT(codigo, '=', estado) FROM ordenes_trabajo WHERE equipo_id=1 ORDER 
 - **Cuenta:** plan_centro
 - **Datos:** Continuación de P01
 - **Pasos:** Repetir el mismo POST; luego repetirlo cambiando la observación con la misma clave.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -159,7 +159,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro y plan_centro2
 - **Datos:** Claves distintas, peticiones simultáneas
 - **Pasos:** Una conexión aparte bloquea la fila del equipo, se lanzan ambos POST, se comprueba que esperan y se libera.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -180,7 +180,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro
 - **Datos:** Predicción: A conserva "programada" (min(09:30,09:45) - max(08:00,09:30) = 0 min); B pierde 15
 - **Pasos:** Programar el expediente 10.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -200,7 +200,7 @@ SELECT codigo, GREATEST(0, TIMESTAMPDIFF(MINUTE, GREATEST(inicio,'2026-12-22 09:
 - **Cuenta:** plan_centro
 - **Datos:** Expediente 10 reasignado a plan_centro como autor
 - **Pasos:** Intentar programarlo.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -216,7 +216,7 @@ SELECT CONCAT('movimientos=', (SELECT COUNT(*) FROM movimientos_control), ' afec
 - **Cuenta:** plan_centro y tec_centro
 - **Datos:** Expediente 10 versión 1
 - **Pasos:** Devolver sin motivo, devolver con motivo, reenviar dos veces con la misma clave y confirmar desde la pestaña antigua.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -239,7 +239,7 @@ SELECT CONCAT('parada=', estado, ' v', version) FROM paradas WHERE id=10;
 - **Cuenta:** tec_centro
 - **Datos:** Duraciones límite, CSRF y método
 - **Pasos:** Enviar solicitudes nuevas variando las horas.
-- **Commit:** `54cda89`
+- **Commit:** `1444acf`
 
 | Comprobación | Esperado | Real | OK |
 |---|---|---|---|
@@ -394,12 +394,28 @@ Se conservan las versiones 1 y 2.
 
 ![RF04_c_versiones](pruebas/capturas/RF04_c_versiones.png)
 
+## Comprensión del problema
+
+En una línea de envasado, la selladora necesita mantenimiento en un turno que ya tiene órdenes de producción. El sistema decide si se puede detener la máquina sin afectar la producción y, si es una avería, qué órdenes hay que reprogramar y cuántos minutos pierde cada una.
+
+El **técnico** prepara la solicitud, el **planificador** la programa o la devuelve (no decide sobre las propias) y **auditoría** consulta el resumen. Cada cuenta trabaja solo con su sede.
+
+## Cómo funciona
+
+1. El técnico envía la solicitud: queda en revisión, versión 1.
+2. El planificador la devuelve con un motivo o la programa.
+3. Al programar se comprueba que dure de 15 a 180 minutos en un solo día y que no cruce otra parada de la máquina.
+4. Si no cruza producción, se reserva la máquina. Si cruza y es preventiva, se rechaza. Si cruza y es correctiva con motivo, se reserva y las órdenes quedan por reprogramar.
+5. El expediente queda programado, versión 2, con su historial.
+
+**Ejemplo:** orden A de 08:00 a 09:30, orden B de 09:30 a 11:00 y parada de 09:10 a 10:00. A pierde 20 minutos y B pierde 30 (menor hora de fin − mayor hora de inicio).
+
+**Estructura:** vista → controlador → servicio → repositorio PDO → MySQL. Cada operación es una transacción, la máquina se bloquea ante peticiones simultáneas y cada formulario lleva una clave para reconocer reenvíos.
+
 ## Uso de IA
 
-El código, el SQL, las pruebas y la documentación se generaron con ayuda de un asistente de IA (Claude).
+**En qué la usé:**
 
-- **Sugerencia:** bloquear la fila del equipo antes que la de la parada, para serializar también expedientes
-  distintos de la misma máquina.
-- **Verificación:** P08 retiene ese bloqueo desde otra conexión, comprueba que ambas peticiones esperan y que,
-  al liberarlo, una responde 303 y la otra 409.
-- **Qué ajusté:** _(completar por el estudiante después de revisar y reproducir las pruebas)_
+**Cómo la usé:**
+
+**Sugerencia recibida, cómo la verifiqué y qué ajusté:**
