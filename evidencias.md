@@ -1,4 +1,4 @@
-# Evidencias de pruebas
+S21# Evidencias de pruebas
 
 **Estudiante:** Yucra Andre
 
@@ -416,6 +416,10 @@ El **técnico** prepara la solicitud, el **planificador** la programa o la devue
 
 **En qué se usó:** se usó IA (Claude) para la generación del código (PHP y SQL) y las pruebas.
 
-**Cómo se usó:** a partir del enunciado del Caso 12 se pidió la solución, las capturas de las pruebas con base de datos y la explicación del funcionamiento.
+**Cómo se usó:** a partir del análisis de funcionamiento (diagramas) del Caso 12 se pidió la solución, las capturas de las pruebas con base de datos. 
 
 **Sugerencia y verificación:** la IA propuso bloquear la fila del equipo para que dos operaciones sobre la misma máquina no se crucen. Se verificó con la prueba P08: una sesión confirma y la otra recibe 409.
+
+Así como test automatizado para la Identificación de problemas y corrección 
+
+
